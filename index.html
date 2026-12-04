@@ -482,6 +482,49 @@
 
   .fileimport{display:none}
 
+
+  /* ---------- deudas y metas ---------- */
+  .herobar{height:8px;border-radius:100px;background:var(--hero-glass);margin-top:14px;overflow:hidden}
+  .herobar i{display:block;height:100%;border-radius:inherit;background:var(--hero-ink);opacity:.88;transition:width .5s ease}
+  .plancard{border:1px solid var(--line);border-radius:26px;padding:14px;background:var(--card)}
+  .plancard.overdue{border-color:var(--danger-line);background:var(--danger-bg)}
+  .plancard.soon{border-color:var(--warn-line);background:var(--warn-bg)}
+  .plancard.done{border-color:var(--good-line)}
+  .pc-top{display:flex;align-items:center;gap:11px}
+  .pc-top .ti-main{flex:1;min-width:0}
+  .pc-top .ti-name{font-size:15px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pc-top .ti-sub{font-size:11.5px;color:var(--muted);margin-top:3px;font-weight:600}
+  .sheet-head h3{text-transform:none}
+  .pc-icons{display:flex;gap:7px;flex:0 0 auto}
+  .pc-icons .ticon-btn{width:32px;height:32px}
+  .pc-icons .ticon-btn svg{width:14px;height:14px}
+  .pc-nums{display:flex;align-items:baseline;gap:6px;margin:14px 2px 8px;flex-wrap:wrap}
+  .pc-done{font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .pc-of{font-size:12.5px;color:var(--muted);font-weight:700}
+  .pc-pct{margin-left:auto;font-size:13px;font-weight:800;color:var(--accent)}
+  .plancard.done .pc-pct{color:var(--good)}
+  .plancard .bartrack{height:10px}
+  .plancard .barfill{background:var(--bar-on);transition:width .5s ease}
+  .plancard.overdue .barfill{background:var(--danger)}
+  .plancard.done .barfill{background:var(--good)}
+  .pc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+  .pc-hint{font-size:12px;color:var(--muted);font-weight:700;line-height:1.35;min-width:0}
+  .pc-btns{display:flex;gap:8px;flex:0 0 auto}
+  .pc-btn{padding:9px 16px;border-radius:100px;border:none;background:var(--btn-bg);color:var(--btn-ink);font-size:13px;font-weight:800;cursor:pointer}
+  .pc-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .pc-btn:active{transform:scale(.96)}
+  .planrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+  .plantile{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:12px 14px;text-align:left;color:var(--ink);cursor:pointer;min-width:0}
+  .plantile .pt-l{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .plantile .pt-l i{width:8px;height:8px;border-radius:50%;background:var(--danger)}
+  .plantile.meta .pt-l i{background:var(--good)}
+  .plantile .pt-v{font-size:16px;font-weight:800;margin-top:6px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .plantile .pt-s{font-size:11px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.35}
+  .payinfo{font-size:13px;color:var(--muted);font-weight:600;margin:-4px 2px 16px;line-height:1.45}
+  .checkrow{display:flex;align-items:flex-start;gap:10px;margin-top:18px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.4}
+  .checkrow input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin-top:1px}
+  .payall{margin-top:10px}
+
   /* ---------- navegación inferior ---------- */
   .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;
     padding:0 14px max(14px,env(safe-area-inset-bottom));pointer-events:none}
@@ -489,7 +532,7 @@
   .tabs{flex:1;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:6px;border-radius:100px;
     background:var(--nav-bg);border:1px solid var(--line);
     -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--shadow)}
-  .tab{display:flex;align-items:center;justify-content:center;gap:7px;height:46px;min-width:46px;padding:0 12px;border-radius:100px;
+  .tab{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;min-width:42px;padding:0 9px;border-radius:100px;
     border:none;background:transparent;color:var(--muted);font-size:13px;font-weight:800;cursor:pointer;transition:background .2s ease,color .2s ease}
   .tab svg{width:22px;height:22px;flex:0 0 auto}
   .tab .lbl{display:none;white-space:nowrap}
@@ -526,7 +569,9 @@
 
   @media (max-width:370px){
     .bnum{font-size:36px}
-    .tab{padding:0 10px}
+    .tab{padding:0 8px}
+    .tab.active .lbl{display:none}
+    .tab.active{min-width:46px}
     .donut{width:116px;height:116px}
   }
   @media (prefers-reduced-motion: reduce){
@@ -634,6 +679,11 @@
         <div class="achev"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
 
+      <div class="planrow" id="resPlanRow" style="display:none">
+        <button class="plantile" id="resDebtTile" style="display:none"><div class="pt-l"><i></i>Debes</div><div class="pt-v" id="resDebtVal">$0</div><div class="pt-s" id="resDebtSub"></div></button>
+        <button class="plantile meta" id="resGoalTile" style="display:none"><div class="pt-l"><i></i>Ahorrado en metas</div><div class="pt-v" id="resGoalVal">$0</div><div class="pt-s" id="resGoalSub"></div></button>
+      </div>
+
       <div class="sechead"><h2>Movimientos recientes</h2><a id="seeAllMov">Ver todos</a></div>
       <div class="tasklist" id="resRecent"></div>
 
@@ -729,6 +779,23 @@
       </div>
     </div>
 
+    <!-- DEUDAS Y METAS -->
+    <div id="viewPlan" style="display:none">
+      <button id="planAddBtn" hidden aria-label="Agregar deuda o meta"></button>
+      <h1 class="pagetitle">Deudas y metas</h1>
+      <div class="subtabs" id="planTabs">
+        <button class="subtab active" data-plan="deudas">Deudas</button>
+        <button class="subtab" data-plan="metas">Metas de ahorro</button>
+      </div>
+      <section class="hero" style="margin-bottom:22px">
+        <div class="blabel" id="planLabel">Deuda pendiente</div>
+        <div id="planTotalWrap"><div class="bnum" id="planTotal" style="font-size:34px">$0</div></div>
+        <div class="deltachip" id="planMeta">Sin deudas</div>
+        <div class="herobar"><i id="planBarFill" style="width:0%"></i></div>
+      </section>
+      <div class="tasklist" id="planList"></div>
+    </div>
+
     <!-- REPORTES -->
     <div id="viewRep" style="display:none">
       <h1 class="pagetitle">Reportes</h1>
@@ -810,10 +877,13 @@
             <svg viewBox="0 0 24 24" fill="none"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Inicio</span>
           </button>
           <button class="tab" data-tab="mov" aria-label="Movimientos">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M6 3h12a1 1 0 011 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 011-1zM9 8h6M9 12h6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Movimientos</span>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 3h12a1 1 0 011 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 011-1zM9 8h6M9 12h6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Movim.</span>
           </button>
           <button class="tab" data-tab="pend" aria-label="Pendientes">
-            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke-width="1.9"/><path d="M12 7.5V12l3 2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Pendientes</span>
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke-width="1.9"/><path d="M12 7.5V12l3 2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Pend.</span>
+          </button>
+          <button class="tab" data-tab="plan" aria-label="Deudas y metas">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke-width="1.9"/><circle cx="12" cy="12" r="4.6" stroke-width="1.9"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke-width="1.4"/></svg><span class="lbl">Metas</span>
           </button>
           <button class="tab" data-tab="rep" aria-label="Reportes">
             <svg viewBox="0 0 24 24" fill="none"><path d="M5 20V11M12 20V4M19 20v-6" stroke-width="2.1" stroke-linecap="round"/></svg><span class="lbl">Reportes</span>
@@ -937,6 +1007,81 @@
     <button class="addbtn" id="pendSaveBtn">
       <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke-width="2" stroke-linecap="round"/></svg>
       Guardar pendiente
+    </button>
+  </div>
+</div>
+
+<!-- SHEET: crear / editar deuda o meta -->
+<div class="sheet" id="planSheet">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h3 id="planSheetTitle">Nueva deuda</h3>
+      <button class="sheet-close" id="planSheetClose">✕</button>
+    </div>
+    <div class="field">
+      <label id="planNameLbl">Nombre de la deuda</label>
+      <input type="text" id="planName" placeholder="Ej: Tarjeta de crédito" maxlength="60">
+    </div>
+    <div class="fieldrow fieldgap">
+      <div class="field">
+        <label id="planTotalLbl">Monto total</label>
+        <input type="text" inputmode="numeric" id="planAmount" placeholder="0">
+      </div>
+      <div class="field" style="max-width:110px">
+        <label>Moneda</label>
+        <div class="selectbox" id="planCurrBox">
+          <button class="selectbox-trigger" id="planCurrTrigger" type="button">
+            <span id="planCurrTriggerLabel">COP</span>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="selectmenu" id="planCurrMenu"></div>
+        </div>
+      </div>
+    </div>
+    <div class="field fieldgap">
+      <label id="planDoneLbl">Ya pagado (opcional)</label>
+      <input type="text" inputmode="numeric" id="planDone" placeholder="0">
+    </div>
+    <div class="field fieldgap">
+      <label id="planDateLbl">Fecha de vencimiento (opcional)</label>
+      <input type="date" id="planDate">
+    </div>
+    <div class="field fieldgap">
+      <label>Nota (opcional)</label>
+      <input type="text" id="planNote" placeholder="Ej: Bancolombia" maxlength="60">
+    </div>
+    <button class="addbtn" id="planSaveBtn" style="margin-top:22px">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke-width="2" stroke-linecap="round"/></svg>
+      <span id="planSaveLbl">Guardar deuda</span>
+    </button>
+  </div>
+</div>
+
+<!-- SHEET: abonar / aportar -->
+<div class="sheet" id="paySheet">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h3 id="payTitle">Abonar a la deuda</h3>
+      <button class="sheet-close" id="paySheetClose">✕</button>
+    </div>
+    <div class="payinfo" id="payInfo"></div>
+    <div class="subtabs" id="payModeTabs" style="display:none">
+      <button class="subtab active" data-paymode="add">Aportar</button>
+      <button class="subtab" data-paymode="sub">Retirar</button>
+    </div>
+    <div class="field">
+      <label>Monto</label>
+      <input type="text" inputmode="numeric" id="payAmount" placeholder="0">
+      <button type="button" class="chip payall" id="payAllBtn">Liquidar saldo completo</button>
+    </div>
+    <div class="field fieldgap">
+      <label>Fecha</label>
+      <input type="date" id="payDate">
+    </div>
+    <label class="checkrow" id="payTxRow"><input type="checkbox" id="payTx"><span id="payTxLbl"></span></label>
+    <button class="addbtn" id="paySaveBtn" style="margin-top:22px">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="paySaveLbl">Registrar abono</span>
     </button>
   </div>
 </div>
@@ -1105,7 +1250,7 @@ const CAT_OUT = ['Vivienda','Comida','Transporte','Servicios','Suscripciones','S
 const CURRENCIES = ['COP','USD','EUR'];
 const COLOR_PALETTE = ['#ff6b6b','#ffa94d','#ffd43b','#a9e34b','#51cf66','#38d9a9','#4dabf7','#748ffc','#da77f2','#f783ac','#adb5bd','#e0e0e0'];
 
-let state = { currency:'COP', transactions:[], pending:[], customCategories:{ingreso:[],gasto:[]}, categoryColors:{}, sheetUrl:'' };
+let state = { currency:'COP', transactions:[], pending:[], customCategories:{ingreso:[],gasto:[]}, categoryColors:{}, debts:[], goals:[], sheetUrl:'' };
 let unsubTx = null, unsubPend = null, unsubUser = null;
 
 function userTxCol(uid){ return collection(db,'users',uid,'transactions'); }
@@ -1131,6 +1276,8 @@ function attachListeners(uid){
       if(data.currency){ state.currency = data.currency; }
       state.customCategories = data.customCategories || {ingreso:[],gasto:[]};
       state.categoryColors = data.categoryColors || {};
+      state.debts = Array.isArray(data.debts) ? data.debts : [];
+      state.goals = Array.isArray(data.goals) ? data.goals : [];
       state.sheetUrl = data.sheetUrl || '';
       const urlInput = document.getElementById('sheetUrlInput');
       if(urlInput && document.activeElement !== urlInput) urlInput.value = state.sheetUrl;
@@ -1146,7 +1293,7 @@ function detachListeners(){
   if(unsubUser) unsubUser();
   unsubTx = unsubPend = unsubUser = null;
   clearTimeout(sheetSyncTimer);
-  state = { currency:'COP', transactions:[], pending:[], customCategories:{ingreso:[],gasto:[]}, categoryColors:{}, sheetUrl:'' };
+  state = { currency:'COP', transactions:[], pending:[], customCategories:{ingreso:[],gasto:[]}, categoryColors:{}, debts:[], goals:[], sheetUrl:'' };
 }
 
 /* ============================================================
@@ -1514,7 +1661,7 @@ document.getElementById('confirmAccept').addEventListener('click', ()=>{
 /* ============================================================
    TABS
    ============================================================ */
-const views = { resumen:'viewResumen', mov:'viewMov', pend:'viewPend', rep:'viewRep' };
+const views = { resumen:'viewResumen', mov:'viewMov', pend:'viewPend', plan:'viewPlan', rep:'viewRep' };
 let currentTab = 'resumen';
 function setTab(key){
   currentTab = key;
@@ -1532,7 +1679,7 @@ document.getElementById('seeAllMov').addEventListener('click', ()=> goToTab('mov
 
 /* botón + de la barra inferior y accesos rápidos */
 document.getElementById('navFab').addEventListener('click', ()=>{
-  document.getElementById(currentTab==='pend' ? 'pendAddBtn' : 'movAddBtn').click();
+  document.getElementById(currentTab==='pend' ? 'pendAddBtn' : (currentTab==='plan' ? 'planAddBtn' : 'movAddBtn')).click();
 });
 function openMovSheetAs(type){
   const b = document.querySelector('#movTypeToggle button[data-type="' + type + '"]');
@@ -2365,6 +2512,7 @@ function renderAll(){
   renderResumen();
   renderMovimientos();
   renderPendientes();
+  renderPlan();
   renderReportes();
 }
 
@@ -2671,6 +2819,8 @@ document.getElementById('backupFile').addEventListener('change', e=>{
           if(parsed.currency) userPatch.currency = parsed.currency;
           if(parsed.customCategories) userPatch.customCategories = parsed.customCategories;
           if(parsed.categoryColors) userPatch.categoryColors = parsed.categoryColors;
+          if(Array.isArray(parsed.debts)) userPatch.debts = parsed.debts;
+          if(Array.isArray(parsed.goals)) userPatch.goals = parsed.goals;
           if(Object.keys(userPatch).length) writes.push(setDoc(userDocRef(uidC), userPatch, { merge:true }));
           await Promise.all(writes);
           closeSheet('settingsSheet'); toast('Respaldo importado');
@@ -2686,6 +2836,311 @@ document.getElementById('resetBtn').addEventListener('click', ()=>{
     try{ await wipeCollections(auth.currentUser.uid); closeSheet('settingsSheet'); toast('Datos eliminados'); }
     catch(err){ toast('No se pudo completar el borrado'); }
   });
+});
+
+
+/* ============================================================
+   DEUDAS Y METAS DE AHORRO
+   (se guardan en el documento del usuario: debts / goals)
+   ============================================================ */
+let planKind = 'deudas';
+let planEditId = null;
+let payCtx = null;
+const ICON_DEBT = '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="3" stroke-width="1.8"/><path d="M3 10.5h18M7 15.5h3" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const ICON_GOAL = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke-width="1.8"/><circle cx="12" cy="12" r="4.6" stroke-width="1.8"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke-width="1.4"/></svg>';
+const ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 00-3-3l-10 10L4 20z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_TRASH = '<svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function planList(kind){ return kind==='deudas' ? (state.debts||[]) : (state.goals||[]); }
+function planSet(kind, arr){ if(kind==='deudas') state.debts = arr; else state.goals = arr; }
+function planPersist(){
+  const patch = { debts: state.debts||[], goals: state.goals||[] };
+  return setDoc(userDocRef(auth.currentUser.uid), patch, { merge:true })
+    .catch(()=>{ toast('No se pudo guardar, intenta de nuevo'); });
+}
+function planNewId(){ return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,5); }
+function planDateFmt(d){
+  const dt = new Date(d + 'T00:00:00');
+  const opts = { day:'2-digit', month:'short' };
+  if(dt.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+  return dt.toLocaleDateString('es-CO', opts);
+}
+function planPrimaryCur(items){
+  const curs = items.map(i=>i.currency || state.currency);
+  return curs.includes('COP') ? 'COP' : (curs[0] || state.currency);
+}
+function planSumMap(items, fn){
+  const m = {};
+  items.forEach(i=>{ const c = i.currency || state.currency; m[c] = (m[c]||0) + fn(i); });
+  return m;
+}
+function planPct(done, total){ return total > 0 ? Math.max(0, Math.min(100, Math.round(done / total * 100))) : 0; }
+
+function planItemHTML(it, kind){
+  const cur = it.currency || state.currency;
+  const total = it.total || 0, done = it.done || 0;
+  const remaining = Math.max(0, total - done);
+  const pct = planPct(done, total);
+  const finished = total > 0 && done >= total;
+  const isDebt = kind === 'deudas';
+  let cls = '', sub = '', hint = '';
+  const parts = [];
+  if(it.note) parts.push(escapeHtml(it.note));
+  if(isDebt){
+    if(finished){ cls = 'done'; parts.push('Saldada'); hint = '¡Deuda saldada!'; }
+    else{
+      hint = 'Falta ' + formatMoneyTagged(remaining, cur);
+      if(it.date){
+        const du = daysUntil(it.date);
+        if(du < 0){ cls = 'overdue'; parts.push('venció hace ' + Math.abs(du) + ' día' + (Math.abs(du)===1?'':'s')); }
+        else if(du <= 7){ cls = 'soon'; parts.push(du===0 ? 'vence hoy' : 'vence en ' + du + ' día' + (du===1?'':'s')); }
+        else parts.push('vence ' + planDateFmt(it.date));
+      }
+    }
+  }else{
+    if(finished){ cls = 'done'; parts.push('Meta lograda'); hint = '¡Lograste tu meta!'; }
+    else{
+      hint = 'Faltan ' + formatMoneyTagged(remaining, cur);
+      if(it.date){
+        const du = daysUntil(it.date);
+        if(du < 0){ cls = 'overdue'; parts.push('plazo vencido hace ' + Math.abs(du) + ' día' + (Math.abs(du)===1?'':'s')); }
+        else{
+          const months = Math.max(1, Math.ceil(du / 30));
+          parts.push('meta ' + planDateFmt(it.date) + ' · ' + (du===0 ? 'hoy' : du + ' día' + (du===1?'':'s')));
+          hint += ' · ahorra ' + formatMoneyTagged(Math.ceil(remaining / months), cur) + '/mes';
+        }
+      }
+    }
+  }
+  sub = parts.join(' · ') || (isDebt ? 'Sin fecha de vencimiento' : 'Sin fecha objetivo');
+  const icoCls = finished ? 'in' : (cls==='overdue' ? 'out' : (cls==='soon' ? 'warn' : ''));
+  const mainBtn = isDebt
+    ? (finished ? '' : '<button class="pc-btn" data-payplan="' + it.id + '">Abonar</button>')
+    : '<button class="pc-btn" data-payplan="' + it.id + '">Aportar</button>';
+  return '<div class="plancard ' + cls + '" data-id="' + it.id + '">' +
+    '<div class="pc-top">' +
+      '<div class="ti-ico ' + icoCls + '">' + (isDebt ? ICON_DEBT : ICON_GOAL) + '</div>' +
+      '<div class="ti-main"><div class="ti-name">' + escapeHtml(it.name) + '</div><div class="ti-sub">' + sub + '</div></div>' +
+      '<div class="pc-icons">' +
+        '<button class="ticon-btn" data-editplan="' + it.id + '" aria-label="Editar">' + ICON_EDIT + '</button>' +
+        '<button class="ticon-btn" data-delplan="' + it.id + '" aria-label="Eliminar">' + ICON_TRASH + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="pc-nums"><span class="pc-done">' + formatMoneyTagged(done, cur) + '</span><span class="pc-of">de ' + formatMoneyTagged(total, cur) + '</span><span class="pc-pct">' + pct + '%</span></div>' +
+    '<div class="bartrack"><div class="barfill" style="width:' + pct + '%"></div></div>' +
+    '<div class="pc-foot"><div class="pc-hint">' + hint + '</div><div class="pc-btns">' + mainBtn + '</div></div>' +
+  '</div>';
+}
+
+function renderPlan(){
+  const isDebt = planKind === 'deudas';
+  document.querySelectorAll('#planTabs .subtab').forEach(b=> b.classList.toggle('active', b.dataset.plan === planKind));
+  const items = planList(planKind).slice();
+  const active = items.filter(i=> !(i.total > 0 && (i.done||0) >= i.total));
+  const finished = items.filter(i=> i.total > 0 && (i.done||0) >= i.total);
+  active.sort((a,b)=> (a.date || '9999').localeCompare(b.date || '9999') || (a.name||'').localeCompare(b.name||''));
+  document.getElementById('planLabel').textContent = isDebt ? 'Deuda pendiente' : 'Total ahorrado';
+  const wrap = document.getElementById('planTotal');
+  const metaEl = document.getElementById('planMeta');
+  const bar = document.getElementById('planBarFill');
+  if(isDebt){
+    renderMultiMoney(planSumMap(active, i=> Math.max(0, i.total - (i.done||0))), wrap);
+    const pc = planPrimaryCur(items);
+    const same = items.filter(i=>(i.currency||state.currency)===pc);
+    const tot = same.reduce((a,i)=>a+i.total,0), dn = same.reduce((a,i)=>a+Math.min(i.done||0,i.total),0);
+    const pct = planPct(dn, tot);
+    if(!items.length){ metaEl.textContent = 'Sin deudas registradas'; bar.style.width = '0%'; }
+    else if(!active.length){ metaEl.textContent = 'Todas saldadas'; bar.style.width = '100%'; }
+    else{ metaEl.textContent = active.length + ' activa' + (active.length>1?'s':'') + ' · ' + pct + '% pagado'; bar.style.width = pct + '%'; }
+  }else{
+    renderMultiMoney(planSumMap(items, i=> i.done||0), wrap);
+    const pc = planPrimaryCur(items);
+    const same = items.filter(i=>(i.currency||state.currency)===pc);
+    const tot = same.reduce((a,i)=>a+i.total,0), dn = same.reduce((a,i)=>a+Math.min(i.done||0,i.total),0);
+    const pct = planPct(dn, tot);
+    if(!items.length){ metaEl.textContent = 'Sin metas registradas'; bar.style.width = '0%'; }
+    else{ metaEl.textContent = items.length + ' meta' + (items.length>1?'s':'') + ' · ' + pct + '% de ' + formatMoneyTagged(tot, pc); bar.style.width = pct + '%'; }
+  }
+  const listEl = document.getElementById('planList');
+  if(!items.length){
+    listEl.innerHTML = '<div class="taskempty">' + (isDebt ? 'Aún no tienes deudas registradas. Toca + para agregar la primera.' : 'Aún no tienes metas de ahorro. Toca + para crear la primera.') + '</div>';
+  }else{
+    listEl.innerHTML = active.concat(finished).map(i=> planItemHTML(i, planKind)).join('');
+  }
+  // tarjetas del Resumen
+  const debts = (state.debts||[]).filter(i=> !(i.total > 0 && (i.done||0) >= i.total));
+  const goals = state.goals || [];
+  const row = document.getElementById('resPlanRow');
+  if(row){
+    document.getElementById('resDebtTile').style.display = debts.length ? '' : 'none';
+    document.getElementById('resGoalTile').style.display = goals.length ? '' : 'none';
+    row.style.display = (debts.length || goals.length) ? '' : 'none';
+    if(debts.length){
+      const dm = planSumMap(debts, i=> Math.max(0, i.total - (i.done||0)));
+      const dk = Object.keys(dm).sort((a,b)=> a==='COP'?-1 : (b==='COP'?1:0));
+      document.getElementById('resDebtVal').textContent = formatMoneyTagged(dm[dk[0]], dk[0]);
+      document.getElementById('resDebtSub').textContent = dk.slice(1).map(k=>'+ ' + formatMoneyTagged(dm[k], k)).concat([debts.length + ' activa' + (debts.length>1?'s':'')]).join(' · ');
+    }
+    if(goals.length){
+      const gm = planSumMap(goals, i=> i.done||0);
+      const gk = Object.keys(gm).sort((a,b)=> a==='COP'?-1 : (b==='COP'?1:0));
+      const reached = goals.filter(g=> g.total > 0 && (g.done||0) >= g.total).length;
+      document.getElementById('resGoalVal').textContent = formatMoneyTagged(gm[gk[0]], gk[0]);
+      document.getElementById('resGoalSub').textContent = gk.slice(1).map(k=>'+ ' + formatMoneyTagged(gm[k], k)).concat([goals.length + ' meta' + (goals.length>1?'s':'') + (reached ? ' · ' + reached + ' lograda' + (reached>1?'s':'') : '')]).join(' · ');
+    }
+  }
+}
+
+/* --- pestañas Deudas / Metas --- */
+document.getElementById('planTabs').addEventListener('click', e=>{
+  const b = e.target.closest('[data-plan]'); if(!b) return;
+  planKind = b.dataset.plan; renderPlan();
+});
+document.getElementById('resDebtTile').addEventListener('click', ()=>{ planKind = 'deudas'; goToTab('plan'); });
+document.getElementById('resGoalTile').addEventListener('click', ()=>{ planKind = 'metas'; goToTab('plan'); });
+
+/* --- crear / editar --- */
+let planCurrApi = wireSelectbox('planCurrTrigger','planCurrMenu','planCurrTriggerLabel',
+  CURRENCIES.map(c=>({val:c,label:c})), 'COP');
+formatAmountInput(document.getElementById('planAmount'));
+formatAmountInput(document.getElementById('planDone'));
+function setAmountField(el, n){ el.dataset.raw = n ? String(n) : ''; el.value = n ? Number(n).toLocaleString('es-CO') : ''; }
+function readAmountField(el){ return parseInt(el.dataset.raw || el.value.replace(/\D/g,''), 10) || 0; }
+
+function openPlanSheet(editId){
+  planEditId = editId || null;
+  const isDebt = planKind === 'deudas';
+  const it = editId ? planList(planKind).find(x=>x.id===editId) : null;
+  document.getElementById('planSheetTitle').textContent = (it ? 'Editar ' : 'Nueva ') + (isDebt ? 'deuda' : 'meta');
+  document.getElementById('planNameLbl').textContent = isDebt ? 'Nombre de la deuda' : 'Nombre de la meta';
+  document.getElementById('planName').placeholder = isDebt ? 'Ej: Tarjeta de crédito' : 'Ej: Viaje, fondo de emergencia';
+  document.getElementById('planTotalLbl').textContent = isDebt ? 'Monto total' : 'Monto de la meta';
+  document.getElementById('planDoneLbl').textContent = isDebt ? 'Ya pagado (opcional)' : 'Ya ahorrado (opcional)';
+  document.getElementById('planDateLbl').textContent = isDebt ? 'Fecha de vencimiento (opcional)' : 'Fecha objetivo (opcional)';
+  document.getElementById('planNote').placeholder = isDebt ? 'Ej: Bancolombia, a quién le debo' : 'Ej: para qué es';
+  document.getElementById('planSaveLbl').textContent = it ? 'Guardar cambios' : (isDebt ? 'Guardar deuda' : 'Guardar meta');
+  document.getElementById('planName').value = it ? it.name : '';
+  setAmountField(document.getElementById('planAmount'), it ? it.total : 0);
+  setAmountField(document.getElementById('planDone'), it ? (it.done||0) : 0);
+  document.getElementById('planDate').value = it ? (it.date || '') : '';
+  document.getElementById('planNote').value = it ? (it.note || '') : '';
+  planCurrApi.set(it ? (it.currency || state.currency) : state.currency);
+  openSheet('planSheet');
+}
+document.getElementById('planAddBtn').addEventListener('click', ()=> openPlanSheet(null));
+document.getElementById('planSheetClose').addEventListener('click', ()=> closeSheet('planSheet'));
+document.getElementById('planSheet').addEventListener('click', e=>{ if(e.target.id==='planSheet') closeSheet('planSheet'); });
+document.getElementById('planSaveBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('planName').value.trim();
+  const total = readAmountField(document.getElementById('planAmount'));
+  const done = readAmountField(document.getElementById('planDone'));
+  const date = document.getElementById('planDate').value || '';
+  const note = document.getElementById('planNote').value.trim();
+  const currency = planCurrApi.get();
+  if(!name){ toast('Escribe un nombre'); return; }
+  if(!total || total <= 0){ toast('Ingresa un monto válido'); return; }
+  const list = planList(planKind).slice();
+  if(planEditId){
+    const idx = list.findIndex(x=>x.id===planEditId);
+    if(idx >= 0) list[idx] = Object.assign({}, list[idx], { name, total, done, date, note, currency });
+  }else{
+    list.push({ id: planNewId(), name, total, done, date, note, currency, createdAt: Date.now().toString(), history: [] });
+  }
+  planSet(planKind, list);
+  renderAll(); planPersist();
+  closeSheet('planSheet');
+  toast(planEditId ? 'Cambios guardados' : (planKind==='deudas' ? 'Deuda guardada' : 'Meta guardada'));
+});
+
+/* --- abonar / aportar / retirar --- */
+formatAmountInput(document.getElementById('payAmount'));
+function payRefreshUI(){
+  const it = planList(payCtx.kind).find(x=>x.id===payCtx.id); if(!it) return;
+  const cur = it.currency || state.currency;
+  const isDebt = payCtx.kind === 'deudas';
+  const remaining = Math.max(0, it.total - (it.done||0));
+  const sub = payCtx.mode === 'sub';
+  document.getElementById('payTitle').textContent = isDebt ? 'Abonar a la deuda' : (sub ? 'Retirar de la meta' : 'Aportar a la meta');
+  document.getElementById('payInfo').innerHTML = '<b>' + escapeHtml(it.name) + '</b><br>' +
+    (isDebt ? 'Falta ' + formatMoneyTagged(remaining, cur) + ' de ' + formatMoneyTagged(it.total, cur)
+            : 'Llevas ' + formatMoneyTagged(it.done||0, cur) + ' de ' + formatMoneyTagged(it.total, cur));
+  document.getElementById('payModeTabs').style.display = isDebt ? 'none' : '';
+  document.querySelectorAll('#payModeTabs .subtab').forEach(b=> b.classList.toggle('active', b.dataset.paymode === payCtx.mode));
+  const allBtn = document.getElementById('payAllBtn');
+  allBtn.style.display = (isDebt || sub || remaining > 0) ? '' : 'none';
+  allBtn.textContent = isDebt ? 'Liquidar saldo completo' : (sub ? 'Retirar todo lo ahorrado' : 'Completar lo que falta');
+  const txRow = document.getElementById('payTxRow');
+  txRow.style.display = sub ? 'none' : '';
+  document.getElementById('payTxLbl').textContent = isDebt
+    ? 'Registrar también como gasto (categoría Deudas)'
+    : 'Descontarlo de mi balance (gasto en Ahorro / Inversión)';
+  document.getElementById('paySaveLbl').textContent = isDebt ? 'Registrar abono' : (sub ? 'Retirar' : 'Registrar aporte');
+}
+function openPaySheet(kind, id){
+  payCtx = { kind, id, mode:'add' };
+  setAmountField(document.getElementById('payAmount'), 0);
+  document.getElementById('payDate').value = todayISO();
+  document.getElementById('payTx').checked = (kind === 'deudas');
+  payRefreshUI();
+  openSheet('paySheet');
+}
+document.getElementById('payModeTabs').addEventListener('click', e=>{
+  const b = e.target.closest('[data-paymode]'); if(!b || !payCtx) return;
+  payCtx.mode = b.dataset.paymode; payRefreshUI();
+});
+document.getElementById('payAllBtn').addEventListener('click', ()=>{
+  if(!payCtx) return;
+  const it = planList(payCtx.kind).find(x=>x.id===payCtx.id); if(!it) return;
+  const n = (payCtx.kind==='metas' && payCtx.mode==='sub') ? (it.done||0) : Math.max(0, it.total - (it.done||0));
+  setAmountField(document.getElementById('payAmount'), n);
+});
+document.getElementById('paySheetClose').addEventListener('click', ()=> closeSheet('paySheet'));
+document.getElementById('paySheet').addEventListener('click', e=>{ if(e.target.id==='paySheet') closeSheet('paySheet'); });
+document.getElementById('paySaveBtn').addEventListener('click', ()=>{
+  if(!payCtx) return;
+  const list = planList(payCtx.kind).slice();
+  const idx = list.findIndex(x=>x.id===payCtx.id); if(idx < 0) return;
+  const it = list[idx];
+  const cur = it.currency || state.currency;
+  const isDebt = payCtx.kind === 'deudas';
+  const sub = payCtx.mode === 'sub';
+  let amount = readAmountField(document.getElementById('payAmount'));
+  const date = document.getElementById('payDate').value || todayISO();
+  if(!amount || amount <= 0){ toast('Ingresa un monto válido'); return; }
+  const remaining = Math.max(0, it.total - (it.done||0));
+  if(isDebt && amount > remaining){ amount = remaining; }
+  if(sub && amount > (it.done||0)){ amount = it.done||0; }
+  if(amount <= 0){ toast(isDebt ? 'Esta deuda ya está saldada' : 'No hay nada para retirar'); return; }
+  const next = Object.assign({}, it, { done: (it.done||0) + (sub ? -amount : amount) });
+  next.history = [{ date, amount: sub ? -amount : amount }].concat(it.history || []).slice(0, 40);
+  list[idx] = next;
+  planSet(payCtx.kind, list);
+  if(!sub && document.getElementById('payTx').checked){
+    createTransaction({ type:'gasto', amount, currency: cur, category: isDebt ? 'Deudas' : 'Ahorro / Inversión',
+      note: (isDebt ? 'Abono: ' : 'Aporte a meta: ') + it.name, date, createdAt: Date.now().toString() });
+  }
+  renderAll(); planPersist();
+  closeSheet('paySheet');
+  const finishedNow = next.done >= next.total;
+  toast(isDebt ? (finishedNow ? '¡Deuda saldada!' : 'Abono registrado') : (sub ? 'Retiro registrado' : (finishedNow ? '¡Meta lograda!' : 'Aporte registrado')));
+});
+
+/* --- acciones de las tarjetas --- */
+document.getElementById('planList').addEventListener('click', e=>{
+  const pay = e.target.closest('[data-payplan]');
+  if(pay){ openPaySheet(planKind, pay.dataset.payplan); return; }
+  const ed = e.target.closest('[data-editplan]');
+  if(ed){ openPlanSheet(ed.dataset.editplan); return; }
+  const del = e.target.closest('[data-delplan]');
+  if(del){
+    const id = del.dataset.delplan;
+    const it = planList(planKind).find(x=>x.id===id); if(!it) return;
+    askConfirm(planKind==='deudas' ? 'Eliminar deuda' : 'Eliminar meta',
+      '¿Eliminar «' + it.name + '»? Los movimientos que hayas registrado no se borran.', ()=>{
+        planSet(planKind, planList(planKind).filter(x=>x.id!==id));
+        renderAll(); planPersist(); toast('Eliminado');
+      });
+  }
 });
 
 /* ---------- init ---------- */
